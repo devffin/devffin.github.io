@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devffin – Réseau de Sites</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0a0f1f, #1a1f2f);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 25px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: slideIn 1s ease;
+    }
+
+    header h1 {
+      font-size: 1.8em;
+      color: #00bcd4;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #00bcd4;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    main {
+      padding: 80px 20px;
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    main h2 {
+      color: #00bcd4;
+      font-size: 2.2em;
+      margin-bottom: 40px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 30px;
+      transition: 0.4s;
+      cursor: pointer;
+      text-decoration: none;
+      color: white;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 25px rgba(0,188,212,0.4);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      opacity: 0.9;
+      transition: 0.3s;
+    }
+
+    .card:hover img {
+      opacity: 1;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.4em;
+      color: #00bcd4;
+    }
+
+    .card p {
+      font-size: 0.95em;
+      color: #ccc;
+    }
+
+    footer {
+      background: rgba(255,255,255,0.05);
+      text-align: center;
+      padding: 15px;
+      font-size: 0.85em;
+      color: #aaa;
+    }
+
+    footer span {
+      color: #00bcd4;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Devffin</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="contact.html">Contact</a>
+      <a href="devnet.html">Réseau de sites</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Nos sites</h2>
+    <div class="cards">
+      <a href="https://devffin.github.io/superea" class="card">
+        <img src="https://via.placeholder.com/600x300/00bcd4/ffffff?text=Superea" alt="Superea">
+        <h3>Superea</h3>
+        <p>Un projet innovant de Devffin : design, technologie et expérience utilisateur réunis.</p>
+      </a>
+
+      <a href="https://devffin.github.io/sites" class="card">
+        <img src="https://via.placeholder.com/600x300/1a1f2f/ffffff?text=Devffin+Sites" alt="Devffin Sites">
+        <h3>Devffin Sites</h3>
+        <p>Découvrez la collection de sites et d’expérimentations créés sous la bannière Devffin.</p>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 <span>Devffin</span> — Tous droits réservés.
+  </footer>
+</body>
+</html>
