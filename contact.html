@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Devffin</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0d1117, #1a1f2b);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      justify-content: space-between;
+    }
+
+    header {
+      padding: 20px 60px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: slideIn 1.2s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    header h1 {
+      font-size: 1.8em;
+      letter-spacing: 2px;
+      color: #00bcd4;
+    }
+
+    nav a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #00bcd4;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .contact-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      width: 100%;
+      max-width: 600px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .contact-box h2 {
+      color: #00bcd4;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      color: white;
+      font-size: 1em;
+      resize: none;
+      outline: none;
+      transition: background 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      background: rgba(255,255,255,0.2);
+    }
+
+    button {
+      background: #00bcd4;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0097a7;
+    }
+
+    .infos {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 0.9em;
+      opacity: 0.8;
+    }
+
+    footer {
+      background: rgba(255,255,255,0.05);
+      padding: 15px;
+      text-align: center;
+      font-size: 0.85em;
+      color: #aaa;
+    }
+
+    footer span {
+      color: #00bcd4;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Devffin</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="contact-box">
+      <h2>Contactez-nous</h2>
+      <form action="https://formspree.io/f/mjkjvjwb" method="post">
+        <input type="text" name="nom" placeholder="Votre nom" required>
+        <input type="email" name="email" placeholder="Votre email" required>
+        <textarea name="message" rows="5" placeholder="Votre message..." required></textarea>
+        <button type="submit">Envoyer</button>
+      </form>
+      <div class="infos">
+        <p>📧 Email : contact.diffin@gmail.com</p>
+        <p>🌐 Site officiel : <a href="https://devffin.github.io" style="color:#00bcd4;text-decoration:none;">devffin.github.io</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 <span>Devffin</span> — Tous droits réservés.
+  </footer>
+</body>
+</html>
