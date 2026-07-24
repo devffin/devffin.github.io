@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>devffin — des programmes utiles, pensés simplement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3f4f1;
+    --paper-2:#eceee9;
+    --ink:#15181a;
+    --ink-soft:#54595c;
+    --line:#d9dbd4;
+    --accent:#0e6b66;
+    --accent-soft:#e3ece9;
+    --accent-2:#c1762f;
+    --accent-2-soft:#f3e6d5;
+    --display: 'Space Grotesk', sans-serif;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--accent); color:var(--paper);}
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+
+  .wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(243,244,241,.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+  }
+  .logo{
+    font-family:var(--display); font-weight:700; font-size:1.05rem;
+    letter-spacing:-0.01em; text-decoration:none;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:8px; height:8px; background:var(--accent); border-radius:1px; display:inline-block;}
+  nav.links{display:flex; gap:28px; font-family:var(--mono); font-size:.82rem;}
+  nav.links a{text-decoration:none; color:var(--ink-soft); transition:color .15s;}
+  nav.links a:hover{color:var(--ink);}
+
+  /* HERO */
+  .hero{padding:100px 0 72px; border-bottom:1px solid var(--line);}
+  .eyebrow{
+    font-family:var(--mono); font-size:.78rem; color:var(--accent);
+    text-transform:uppercase; letter-spacing:.12em; margin:0 0 18px;
+  }
+  h1.title{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    letter-spacing:-0.03em; line-height:0.98; margin:0 0 24px; max-width:11ch;
+  }
+  .lede{
+    font-size:1.15rem; color:var(--ink-soft); max-width:46ch; margin:0 0 40px;
+  }
+  .stat-row{display:flex; gap:36px; flex-wrap:wrap;}
+  .stat b{
+    display:block; font-family:var(--display); font-size:1.9rem; font-weight:600;
+  }
+  .stat span{font-family:var(--mono); font-size:.76rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em;}
+
+  /* SECTION HEADS */
+  section{padding:76px 0; border-bottom:1px solid var(--line);}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:24px; margin-bottom:36px; flex-wrap:wrap;
+  }
+  .section-head h2{
+    font-family:var(--display); font-size:1.7rem; font-weight:600; margin:0;
+    letter-spacing:-0.01em;
+  }
+  .section-num{font-family:var(--mono); font-size:.78rem; color:var(--ink-soft);}
+  .section-desc{color:var(--ink-soft); max-width:52ch; margin:6px 0 0;}
+
+  /* ROLE TAGS (signature element) */
+  .tag{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--mono); font-size:.72rem;
+    padding:3px 8px; border-radius:3px; white-space:nowrap;
+    border:1px solid transparent;
+  }
+  .tag::before{content:''; width:6px; height:6px; border-radius:50%; display:inline-block;}
+  .tag.creation{background:var(--accent-soft); color:var(--accent); }
+  .tag.creation::before{background:var(--accent);}
+  .tag.conception{background:var(--accent-soft); color:var(--accent);}
+  .tag.conception::before{background:var(--accent);}
+  .tag.design{background:var(--accent-2-soft); color:var(--accent-2);}
+  .tag.design::before{background:var(--accent-2);}
+  .tag.aide{background:var(--paper-2); color:var(--ink-soft); border-color:var(--line);}
+  .tag.aide::before{background:var(--ink-soft);}
+  .tag.test{background:var(--paper-2); color:var(--ink-soft); border-color:var(--line);}
+  .tag.test::before{background:var(--ink-soft); border:1px solid var(--ink-soft); background:transparent;}
+  .tag.rachat{background:#efe0e0; color:#8c3b3b;}
+  .tag.rachat::before{background:#8c3b3b;}
+  .tag.logo{background:var(--accent-2-soft); color:var(--accent-2);}
+  .tag.logo::before{background:var(--accent-2);}
+  .tag.hebergement{background:var(--paper-2); color:var(--ink); border-color:var(--line);}
+  .tag.hebergement::before{background:var(--ink);}
+
+  .status-badge{
+    display:inline-block; font-family:var(--mono); font-size:.68rem;
+    color:#8c3b3b; margin-left:8px;
+  }
+
+  .legend{
+    display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:20px;
+    font-family:var(--mono); font-size:.72rem; color:var(--ink-soft);
+  }
+  .legend .tag{cursor:default;}
+
+  /* APERÇU INDEX TABLE */
+  .index-table{width:100%; border-collapse:collapse;}
+  .index-table thead th{
+    text-align:left; font-family:var(--mono); font-size:.7rem; text-transform:uppercase;
+    letter-spacing:.08em; color:var(--ink-soft); font-weight:500;
+    padding:0 0 10px; border-bottom:1px solid var(--line);
+  }
+  .index-table tbody tr{border-bottom:1px solid var(--line);}
+  .index-table tbody tr:hover{background:var(--paper-2);}
+  .index-table td{padding:13px 0; vertical-align:top;}
+  .index-table td.num{font-family:var(--mono); color:var(--ink-soft); font-size:.8rem; width:34px;}
+  .index-table td.name{font-family:var(--display); font-weight:600; font-size:.98rem;}
+  .index-table td.brand{color:var(--ink-soft); font-size:.88rem;}
+  .index-table td.roles{text-align:right;}
+  .index-table td.roles .tag{margin-left:6px;}
+
+  /* MARQUE CARDS */
+  .brand-block{
+    padding:36px 0; border-top:1px solid var(--line);
+  }
+  .brand-block:first-of-type{border-top:none; padding-top:0;}
+  .brand-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    flex-wrap:wrap; gap:10px; margin-bottom:6px;
+  }
+  .brand-head h3{
+    font-family:var(--display); font-size:1.3rem; font-weight:600; margin:0;
+  }
+  .brand-share{font-family:var(--mono); font-size:.72rem; color:var(--ink-soft);}
+  .brand-role{color:var(--ink-soft); font-size:.94rem; margin:0 0 18px; max-width:60ch;}
+  .project-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:14px;
+  }
+  .project-card{
+    border:1px solid var(--line); border-radius:6px; padding:16px;
+    background:#fff;
+  }
+  .project-card h4{
+    font-family:var(--display); font-size:1rem; font-weight:600; margin:0 0 6px;
+  }
+  .project-card p{
+    font-size:.86rem; color:var(--ink-soft); margin:0 0 12px; min-height:2.6em;
+  }
+  .project-card .tags{display:flex; flex-wrap:wrap; gap:6px;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:48px;}
+  @media (max-width:720px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{color:var(--ink-soft); max-width:52ch;}
+  .principles{list-style:none; margin:0; padding:0;}
+  .principles li{
+    display:flex; gap:14px; padding:16px 0; border-top:1px solid var(--line);
+  }
+  .principles li:first-child{border-top:none;}
+  .principles .pn{font-family:var(--mono); color:var(--accent); font-size:.82rem; padding-top:2px;}
+  .principles h4{margin:0 0 4px; font-family:var(--display); font-size:1rem; font-weight:600;}
+  .principles p{margin:0; font-size:.88rem; color:var(--ink-soft);}
+
+  footer{padding:40px 0 60px;}
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+    font-family:var(--mono); font-size:.78rem; color:var(--ink-soft);
+  }
+
+  @media (max-width:640px){
+    .nav-inner{padding:14px 20px;}
+    nav.links{gap:16px; font-size:.74rem;}
+    .hero{padding:64px 0 48px;}
+    section{padding:52px 0;}
+    .index-table td.roles{text-align:left;}
+    .index-table td.roles .tag{margin-left:0; margin-right:6px; margin-top:4px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important; animation:none !important;}
+  }
+
+  .reveal{opacity:0; transform:translateY(10px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo"><span class="dot"></span>devffin</a>
+    <nav class="links">
+      <a href="#apercu">Aperçu</a>
+      <a href="#marques">Marques</a>
+      <a href="#apropos">À propos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap" style="border-bottom:none;">
+    <p class="eyebrow">Studio indépendant</p>
+    <h1 class="title">Des programmes utiles, pensés simplement.</h1>
+    <p class="lede">devffin conçoit, héberge et accompagne des sites et des logiciels — les siens, et ceux d'autres marques. Un seul objectif&nbsp;: que chaque programme serve à quelque chose.</p>
+    <div class="stat-row">
+      <div class="stat"><b>5</b><span>Marques</span></div>
+      <div class="stat"><b>21</b><span>Projets</span></div>
+      <div class="stat"><b>1</b><span>Développeur</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="apercu">
+    <div class="section-head">
+      <div>
+        <p class="section-num">01 — Index</p>
+        <h2>Aperçu de tous les projets</h2>
+        <p class="section-desc">Chaque ligne indique le projet, la marque à laquelle il appartient, et le rôle exact de devffin dans sa réalisation.</p>
+      </div>
+    </div>
+
+    <table class="index-table">
+      <thead>
+        <tr><th>#</th><th>Projet</th><th>Marque</th><th style="text-align:right;">Rôle</th></tr>
+      </thead>
+      <tbody id="index-body"></tbody>
+    </table>
+
+    <div class="legend">
+      <span class="tag creation">création</span>
+      <span class="tag conception">conception &amp; hébergement</span>
+      <span class="tag design">design / logo</span>
+      <span class="tag aide">aide à la création</span>
+      <span class="tag test">test</span>
+      <span class="tag rachat">rachat</span>
+      <span class="tag hebergement">hébergement</span>
+    </div>
+  </section>
+
+  <section class="wrap" id="marques">
+    <div class="section-head">
+      <div>
+        <p class="section-num">02 — Détail</p>
+        <h2>Les marques</h2>
+        <p class="section-desc">De devffin lui-même aux marques accompagnées de plus loin, classées par implication.</p>
+      </div>
+    </div>
+
+    <div id="brands"></div>
+  </section>
+
+  <section class="wrap" id="apropos">
+    <div class="section-head">
+      <div>
+        <p class="section-num">03 — Manifeste</p>
+        <h2>À propos de devffin</h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <p>devffin est un développeur indépendant. Pas d'équipe, pas de client à impressionner — juste des programmes construits parce qu'ils manquaient. D'un raccourcisseur de liens à un système d'exploitation, la démarche reste la même&nbsp;: comprendre le besoin, écrire quelque chose de solide, et l'entretenir.</p>
+      <ul class="principles">
+        <li><span class="pn">01</span><div><h4>Utile avant tout</h4><p>Un projet démarre parce qu'il répond à un vrai besoin, jamais pour remplir un portfolio.</p></div></li>
+        <li><span class="pn">02</span><div><h4>Simple par défaut</h4><p>Le code, les interfaces et l'hébergement restent aussi sobres que possible.</p></div></li>
+        <li><span class="pn">03</span><div><h4>Tenu dans la durée</h4><p>Les sites conçus par devffin sont aussi hébergés et maintenus par devffin.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="footer-row">
+    <span>devffin — studio indépendant</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<script>
+// Données des marques et projets
+const brands = [
+  {
+    name: "devffin",
+    share: "Marque principale",
+    role: "Les projets portés directement par devffin, sans marque intermédiaire.",
+    projects: [
+      { name: "devffin Sites", desc: "Sites et pages produits directement sous la marque devffin.", tags: ["creation"] },
+      { name: "TelService", desc: "Système d'applications dans le terminal.", tags: ["creation"] },
+      { name: "NavigBack", desc: "Outil de navigation signé devffin.", tags: ["creation"] },
+    ]
+  },
+  {
+    name: "LnkTo",
+    share: "Marque devffin",
+    role: "Marque dédiée aux liens et aux pages courtes.",
+    projects: [
+      { name: "lnkto", desc: "Raccourcisseur de liens rapide et sans détour.", tags: ["creation"] },
+      { name: "Page.GD Sites", desc: "Constructeur de pages courtes de la marque LnkTo.", tags: ["creation"] },
+    ]
+  },
+  {
+    name: "Biscuit",
+    share: "Partenaire — design",
+    role: "Identité visuelle de la marque Biscuit.",
+    projects: [
+      { name: "Biscuit", desc: "Design de la marque Biscuit.", tags: ["design"] },
+    ]
+  },
+  {
+    name: "L.O.I",
+    share: "En grande partie",
+    role: "La marque la plus proche de devffin — logo, sites, suite logicielle, systèmes d'exploitation et langage.",
+    projects: [
+      { name: "Logo L.O.I", desc: "Identité visuelle de la marque L.O.I.", tags: ["design"] },
+      { name: "LNET", desc: "Plateforme d'hébergement mutualisé, conçue et hébergée par devffin.", tags: ["conception"] },
+      { name: "LSocial", desc: "Réseau social du module LNET, conçu et hébergé par devffin.", tags: ["conception"] },
+      { name: "LText", desc: "Éditeur de texte de la suite L.", tags: ["creation"] },
+      { name: "LNote", desc: "Application de prise de notes de la suite L.", tags: ["creation"] },
+      { name: "LMath", desc: "Outil de calcul de la suite L.", tags: ["creation"] },
+      { name: "LOS", desc: "Système d'exploitation de la marque L.O.I.", tags: ["creation"] },
+      { name: "NeoOS", desc: "Second système d'exploitation de la marque L.O.I.", tags: ["creation"] },
+      { name: "LDOS", desc: "Système d'exploitation testé par devffin.", tags: ["test"] },
+      { name: "LBase", desc: "Système testé par devffin pour la marque L.O.I.", tags: ["test"] },
+      { name: "LCode", desc: "Langage de programmation — aide à la création, tests et conseil.", tags: ["aide", "test"] },
+    ]
+  },
+  {
+    name: "Yotvin",
+    share: "En plus petite partie",
+    role: "Contribution plus ponctuelle à la marque Yotvin.",
+    projects: [
+      { name: "Erlen", desc: "Aide à la création apportée par devffin.", tags: ["aide"] },
+      { name: "WaMail", desc: "Racheté par devffin.", tags: ["rachat"] },
+      { name: "Yoko", desc: "Plateforme Yotvin (ex SOCO TV), hébergée par Yotvin et créée en partie par devffin.", tags: ["aide"] },
+      { name: "Yotvin TV B", desc: "Plateforme Yotvin (ex SOCO TV 2), hébergée par devffin et créée en partie par lui.", tags: ["aide", "hebergement"], status: "Arrêté — mars 2026" },
+    ]
+  },
+];
+
+const tagLabel = {
+  creation: "création",
+  conception: "conception &amp; hébergement",
+  design: "design",
+  aide: "aide à la création",
+  test: "test",
+  rachat: "rachat",
+  hebergement: "hébergement",
+};
+
+function tagHTML(t){
+  return `<span class="tag ${t}">${tagLabel[t]}</span>`;
+}
+
+// Build index table
+const indexBody = document.getElementById('index-body');
+let i = 1;
+let rows = '';
+brands.forEach(b => {
+  b.projects.forEach(p => {
+    rows += `<tr>
+      <td class="num">${String(i).padStart(2,'0')}</td>
+      <td class="name">${p.name}${p.status ? `<span class="status-badge">${p.status}</span>` : ''}</td>
+      <td class="brand">${b.name}</td>
+      <td class="roles">${p.tags.map(tagHTML).join('')}</td>
+    </tr>`;
+    i++;
+  });
+});
+indexBody.innerHTML = rows;
+
+// Build brand blocks
+const brandsEl = document.getElementById('brands');
+let blocks = '';
+brands.forEach(b => {
+  blocks += `<div class="brand-block reveal">
+    <div class="brand-head">
+      <h3>${b.name}</h3>
+      <span class="brand-share">${b.share}</span>
+    </div>
+    <p class="brand-role">${b.role}</p>
+    <div class="project-grid">
+      ${b.projects.map(p => `
+        <div class="project-card">
+          <h4>${p.name}${p.status ? `<span class="status-badge">${p.status}</span>` : ''}</h4>
+          <p>${p.desc}</p>
+          <div class="tags">${p.tags.map(tagHTML).join('')}</div>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+});
+brandsEl.innerHTML = blocks;
+
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
